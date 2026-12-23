@@ -62,10 +62,6 @@ export const pagePhotos = {
     "Two people reviewing paperwork beside their laptops"
   ),
   terms: photo("1450101499163-c8848c66ca85", "A person signing a document"),
-  blog: photo(
-    "1499750310107-5fef28a66643",
-    "A laptop and notebook on a desk, ready for writing"
-  ),
 } satisfies Record<string, Photo>;
 
 export const categoryPhotos: Record<string, Photo> = {
