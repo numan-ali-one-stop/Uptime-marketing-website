@@ -10,6 +10,7 @@ import { ServiceDetailDeliverables } from "@/components/sections/service-detail-
 import { ServiceDetailIdealFor } from "@/components/sections/service-detail-ideal-for";
 import { ServiceDetailIncluded } from "@/components/sections/service-detail-included";
 import { ServiceDetailIntro } from "@/components/sections/service-detail-intro";
+import { ServiceDetailArticles } from "@/components/sections/service-detail-articles";
 import { ServiceDetailRelated } from "@/components/sections/service-detail-related";
 import { ServiceDetailWhyItMatters } from "@/components/sections/service-detail-why-it-matters";
 import { TrackPageView } from "@/components/analytics/track-page-view";
@@ -170,6 +171,12 @@ export default async function ServiceDetailPage({
       />
 
       <ServiceDetailRelated relatedSlugs={detail.relatedServices} />
+
+      <ServiceDetailArticles
+        serviceSlug={detail.slug}
+        serviceTitle={detail.title}
+        className="pt-0 md:pt-0 lg:pt-0"
+      />
 
       <FinalCtaSection
         heading={`Ready to start your ${detail.title} project?`}
