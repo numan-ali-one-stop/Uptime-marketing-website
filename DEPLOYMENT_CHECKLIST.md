@@ -28,7 +28,7 @@ Work through this list before pointing the real domain at this site. Nothing her
 
 Set these in Vercel under **Project Settings → Environment Variables** (see README.md for the full description of each):
 
-- [ ] `NEXT_PUBLIC_SITE_URL` — the real production domain, exactly as it will be used (`https://www.yourdomain.com`, no trailing slash)
+- [ ] `siteConfig.url` in `src/data/site.ts` is the real production domain (`https://www.uptimemarketing.co.uk`, no trailing slash)
 - [ ] `RESEND_API_KEY` — a real Resend API key (the site works without one, but silently skips sending real email)
 - [ ] `CONTACT_EMAIL_TO` — the real inbox that should receive contact-form leads
 - [ ] `NEXT_PUBLIC_WHATSAPP_NUMBER` — the real WhatsApp business number
