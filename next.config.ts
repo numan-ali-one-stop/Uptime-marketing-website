@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**.uptimemarketing.co.uk",
+        hostname: "**.uptimemarketing.com",
       },
       {
         protocol: "https",

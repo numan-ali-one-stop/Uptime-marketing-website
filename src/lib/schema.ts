@@ -1,5 +1,4 @@
 import { siteConfig } from "@/data/site";
-import type { BlogPost } from "@/types/blog";
 import type { Faq } from "@/types/faqs";
 import type { Project } from "@/types/projects";
 import type { ServiceCategory } from "@/types/services";
@@ -170,58 +169,6 @@ export function creativeWorkSchema(project: Project): SchemaObject {
       url: siteConfig.url,
     },
     about: project.industry,
-  };
-}
-
-export function blogPostingSchema(post: BlogPost): SchemaObject {
-  const url = `${siteConfig.url}/blog/${post.slug}`;
-  const publisher = {
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    logo: { "@type": "ImageObject", url: `${siteConfig.url}/icon` },
-  };
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.metaDescription,
-    url,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    image: `${url}/opengraph-image`,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    inLanguage: "en-GB",
-    articleSection: post.category.name,
-    keywords: post.keywords.join(", "),
-    about: {
-      "@type": "Service",
-      name: post.subCategory.name,
-      url: `${siteConfig.url}/services/${post.category.slug}/${post.subCategory.slug}`,
-    },
-    author: publisher,
-    publisher,
-  };
-}
-
-export function blogSchema(posts: BlogPost[]): SchemaObject {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    name: `${siteConfig.name} Blog`,
-    url: `${siteConfig.url}/blog`,
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    blogPost: posts.map((post) => ({
-      "@type": "BlogPosting",
-      headline: post.title,
-      url: `${siteConfig.url}/blog/${post.slug}`,
-      datePublished: post.publishedAt,
-    })),
   };
 }
 
