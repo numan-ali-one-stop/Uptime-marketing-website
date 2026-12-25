@@ -56,4 +56,9 @@ function RichText({ text }: { text: RichTextValue }) {
   return <>{nodes}</>;
 }
 
-export { RichText };
+/** Strips blog markup to plain text, e.g. for JSON-LD. */
+function plainText(text: RichTextValue): string {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
+export { plainText, RichText };

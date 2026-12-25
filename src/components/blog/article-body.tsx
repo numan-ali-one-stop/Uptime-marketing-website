@@ -116,7 +116,9 @@ function ArticleBody({ post }: { post: BlogPost }) {
               className="border-border bg-bg-surface rounded-2xl border p-5"
             >
               <h3 className="!mt-0">{faq.question}</h3>
-              <p>{faq.answer}</p>
+              <p>
+                <RichText text={faq.answer} />
+              </p>
             </div>
           ))}
         </div>

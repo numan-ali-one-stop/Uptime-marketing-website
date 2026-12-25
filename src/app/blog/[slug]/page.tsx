@@ -6,6 +6,7 @@ import { ArrowRight, CalendarDays, Clock, FolderOpen } from "lucide-react";
 import { ArticleBody, FAQ_SECTION_ID } from "@/components/blog/article-body";
 import { ArticleToc } from "@/components/blog/article-toc";
 import { BlogPostCard } from "@/components/blog/blog-post-card";
+import { plainText } from "@/components/blog/rich-text";
 import { FinalCtaSection } from "@/components/sections/final-cta-section";
 import { PageHero } from "@/components/sections/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -89,7 +90,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             { name: post.title, url: postUrl },
           ]),
           blogPostingSchema(post),
-          faqSchema(post.faqs),
+          faqSchema(
+            post.faqs.map((faq) => ({ ...faq, answer: plainText(faq.answer) }))
+          ),
         ]}
       />
 
