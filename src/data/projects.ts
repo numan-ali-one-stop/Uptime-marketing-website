@@ -72,38 +72,6 @@ export const projects: Project[] = [
     liveUrl: "https://road-heros-247.vercel.app/",
   },
   {
-    slug: "maxnet-labs",
-    title: "MaxNet Labs",
-    client: "MaxNet Labs",
-    category: "Web Development",
-    industry: "Web, Ecommerce & AI Agency",
-    thumbnail: "/images/portfolio/maxnet-hero.jpg",
-    heroImage: "/images/portfolio/maxnet-hero.jpg",
-    heroAlt: "MaxNet Labs homepage with the headline One Team For The Website, The Store, The Ads And The AI",
-    excerpt:
-      "An immersive, story-led website for a web, ecommerce and AI agency, with an AI assistant built in that answers visitors' questions.",
-    metaDescription:
-      "See the website Uptime Marketing built for MaxNet Labs: an immersive, story-led agency site with 26 service pages and a built-in AI assistant.",
-    challenge:
-      "MaxNet Labs sells websites, online stores, AI tools and marketing, so its own website has to prove the point. It needed to stand out from template agency sites, explain six service lines without overwhelming visitors, and turn interest into conversations.",
-    solution:
-      "We built a Next.js website that tells the agency's story one scene at a time, with animated particle illustrations for each service, sound, and keyboard or tap controls to move back and forward. Each of the six service lines, from web and app development to ecommerce, AI, SEO, digital marketing and design, leads to its own section, with 26 dedicated service pages behind them. An AI assistant on every page answers questions about services and projects, and visitors can also reach the team on WhatsApp.",
-    results: [
-      { metric: "6", label: "Service Lines" },
-      { metric: "26", label: "Service Pages" },
-      { metric: "24/7", label: "AI Assistant" },
-    ],
-    resultsAreFacts: true,
-    servicesUsed: ["web-app-development", "ui-ux-design", "ai-agents"],
-    techStack: ["Next.js", "React", "Vercel"],
-    gallery: [
-      "/images/portfolio/maxnet-ecommerce.jpg",
-      "/images/portfolio/maxnet-ai.jpg",
-      "/images/portfolio/maxnet-assistant.jpg",
-    ],
-    liveUrl: "https://www.maxnetlabs.io/",
-  },
-  {
     slug: "mobile-tyre-runner",
     title: "Mobile Tyre Runner",
     client: "Mobile Tyre Runner",
@@ -134,6 +102,38 @@ export const projects: Project[] = [
       "/images/portfolio/mobiletyrerunner-jobs.jpg",
     ],
     liveUrl: "https://mobiletyrerunner.com/",
+  },
+  {
+    slug: "maxnet-labs",
+    title: "MaxNet Labs",
+    client: "MaxNet Labs",
+    category: "Web Development",
+    industry: "Web, Ecommerce & AI Agency",
+    thumbnail: "/images/portfolio/maxnet-hero.jpg",
+    heroImage: "/images/portfolio/maxnet-hero.jpg",
+    heroAlt: "MaxNet Labs homepage with the headline One Team For The Website, The Store, The Ads And The AI",
+    excerpt:
+      "An immersive, story-led website for a web, ecommerce and AI agency, with an AI assistant built in that answers visitors' questions.",
+    metaDescription:
+      "See the website Uptime Marketing built for MaxNet Labs: an immersive, story-led agency site with 26 service pages and a built-in AI assistant.",
+    challenge:
+      "MaxNet Labs sells websites, online stores, AI tools and marketing, so its own website has to prove the point. It needed to stand out from template agency sites, explain six service lines without overwhelming visitors, and turn interest into conversations.",
+    solution:
+      "We built a Next.js website that tells the agency's story one scene at a time, with animated particle illustrations for each service, sound, and keyboard or tap controls to move back and forward. Each of the six service lines, from web and app development to ecommerce, AI, SEO, digital marketing and design, leads to its own section, with 26 dedicated service pages behind them. An AI assistant on every page answers questions about services and projects, and visitors can also reach the team on WhatsApp.",
+    results: [
+      { metric: "6", label: "Service Lines" },
+      { metric: "26", label: "Service Pages" },
+      { metric: "24/7", label: "AI Assistant" },
+    ],
+    resultsAreFacts: true,
+    servicesUsed: ["web-app-development", "ui-ux-design", "ai-agents"],
+    techStack: ["Next.js", "React", "Vercel"],
+    gallery: [
+      "/images/portfolio/maxnet-ecommerce.jpg",
+      "/images/portfolio/maxnet-ai.jpg",
+      "/images/portfolio/maxnet-assistant.jpg",
+    ],
+    liveUrl: "https://www.maxnetlabs.io/",
   },
 ];
 
