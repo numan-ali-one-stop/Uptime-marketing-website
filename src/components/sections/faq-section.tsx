@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { RichText } from "@/components/blog/rich-text";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -35,8 +36,8 @@ function FaqSection({
               <AccordionTrigger className="text-text-primary text-left text-base font-medium hover:no-underline">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-text-secondary">
-                {faq.answer}
+              <AccordionContent forceMount className="text-text-secondary">
+                <RichText text={faq.answer} />
               </AccordionContent>
             </AccordionItem>
           ))}

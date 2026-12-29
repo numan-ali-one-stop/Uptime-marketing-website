@@ -1,4 +1,5 @@
 import { siteConfig } from "@/data/site";
+import { plainText } from "@/lib/rich-text";
 import type { BlogPost } from "@/types/blog";
 import type { Faq } from "@/types/faqs";
 import type { Project } from "@/types/projects";
@@ -117,6 +118,24 @@ export function serviceSchema(service: ServiceSchemaInput): SchemaObject {
   return schema;
 }
 
+export function imageObjectSchema(image: {
+  url: string;
+  alt: string;
+  description: string;
+}): SchemaObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl: image.url,
+    name: image.alt,
+    caption: image.alt,
+    description: image.description,
+    creditText: "Unsplash",
+    copyrightNotice: "Unsplash License",
+    acquireLicensePage: "https://unsplash.com/license",
+  };
+}
+
 export function faqSchema(faqs: Faq[]): SchemaObject {
   return {
     "@context": "https://schema.org",
@@ -126,7 +145,7 @@ export function faqSchema(faqs: Faq[]): SchemaObject {
       name: faq.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: faq.answer,
+        text: plainText(faq.answer),
       },
     })),
   };

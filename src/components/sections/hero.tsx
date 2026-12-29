@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { RichText } from "@/components/blog/rich-text";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { CTAButton } from "@/components/ui/cta-button";
 import { GradientText } from "@/components/ui/gradient-text";
 import { SectionImage } from "@/components/ui/section-image";
+import { homeHero, homeHeroImage } from "@/data/home";
 import { pagePhotos } from "@/data/photos";
 import { serviceCategories } from "@/data/services";
 
@@ -18,22 +20,24 @@ function Hero() {
       <AnimatedGroup className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pt-6 pb-14 sm:px-6 md:pt-8 md:pb-16 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:pt-10 lg:pb-20">
         <div className="flex min-w-0 flex-col items-start gap-4 text-left md:gap-5">
           <GradientText className="text-xs font-medium tracking-[0.2em] uppercase">
-            Technology &amp; Digital Growth
+            {homeHero.eyebrow}
           </GradientText>
           <h1>
-            Build Better. <GradientText className="whitespace-nowrap">Grow Faster.</GradientText>
+            {homeHero.titleLead} <GradientText>{homeHero.titleHighlight}</GradientText>
           </h1>
-          <p className="max-w-xl text-base md:text-lg">
-            Uptime Marketing is one partner for web and mobile development, AI
-            solutions, SEO, digital marketing and design, so everything that
-            drives your business online works from the same plan.
-          </p>
+          {homeHero.paragraphs.map((text) => (
+            <p key={text} className="max-w-xl text-base md:text-lg">
+              <RichText text={text} />
+            </p>
+          ))}
           <div className="flex flex-wrap items-center gap-3 pt-2 sm:gap-4">
             <CTAButton asChild variant="primary">
-              <Link href="/contact">Get Started</Link>
+              <Link href={homeHero.primaryCta.href}>{homeHero.primaryCta.label}</Link>
             </CTAButton>
             <CTAButton asChild variant="secondary">
-              <Link href="/services">Explore Services</Link>
+              <Link href={homeHero.secondaryCta.href}>
+                {homeHero.secondaryCta.label}
+              </Link>
             </CTAButton>
           </div>
           <ul className="flex flex-wrap gap-2 pt-3">
@@ -52,7 +56,7 @@ function Hero() {
 
         <div className="relative sm:mb-6 sm:ml-6 lg:mb-8 lg:ml-8">
           <SectionImage
-            photo={pagePhotos.homeHero}
+            photo={{ src: pagePhotos.homeHero.src, alt: homeHeroImage.alt }}
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="aspect-[16/10] lg:aspect-[4/3]"
             preload
