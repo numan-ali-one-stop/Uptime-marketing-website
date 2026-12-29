@@ -14,7 +14,8 @@ export type SiteConfig = {
   phone: string;
   phoneDisplay: string;
   whatsappNumber: string;
-  address: string;
+  /** Omit until there is a real address; it is then left out everywhere. */
+  address?: string;
   businessHours: string;
   /** Google Maps embed URL; the contact page shows a photo until it's set. */
   mapEmbedUrl?: string;

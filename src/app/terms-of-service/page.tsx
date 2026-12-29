@@ -196,9 +196,15 @@ export default function TermsOfServicePage() {
           <h2>Contact Us</h2>
           <p>Questions about these Terms can be sent to:</p>
           <ul>
-            <li>Email: {siteConfig.email}</li>
-            <li>Phone: {siteConfig.phoneDisplay}</li>
-            <li>Address: {siteConfig.address}</li>
+            <li>
+              Email:{" "}
+              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            </li>
+            <li>
+              Phone:{" "}
+              <a href={`tel:${siteConfig.phone}`}>{siteConfig.phoneDisplay}</a>
+            </li>
+            {siteConfig.address ? <li>Address: {siteConfig.address}</li> : null}
           </ul>
         </section>
       </div>

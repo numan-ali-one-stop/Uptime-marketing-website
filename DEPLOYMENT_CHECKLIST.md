@@ -8,11 +8,11 @@ Work through this list before pointing the real domain at this site. Nothing her
 - [ ] `src/data/testimonials.ts` — testimonials are currently removed from the site. To bring them back, add real quotes (with written/recorded permission) and render `TestimonialsSection` in `src/app/page.tsx`.
 - [ ] `src/data/company.ts` — replace placeholder team member names/roles/photos with real ones.
 - [ ] `src/data/site.ts` — every field marked `// TODO: replace with real ...` needs a real value:
-  - [ ] Real support email (`email`)
-  - [ ] Real phone number (`phone` / `phoneDisplay`)
-  - [ ] Real WhatsApp number (`whatsappNumber`, or set `NEXT_PUBLIC_WHATSAPP_NUMBER`)
+  - [x] Real support email (`email`)
+  - [x] Real phone number (`phone` / `phoneDisplay`)
+  - [x] Real WhatsApp number (`whatsappNumber`)
   - [ ] Real business address (`address`)
-  - [ ] Real business hours (`businessHours`)
+  - [x] Real business hours (`businessHours`)
   - [ ] Real social profile URLs (`social`) — currently placeholder LinkedIn/Facebook/Instagram/X URLs
 - [ ] `src/data/site.ts` — set `mapEmbedUrl` to a real Google Maps embed URL (Maps → Share → "Embed a map"). The contact page shows a photo until then.
 - [ ] `src/app/privacy-policy/page.tsx` and `src/app/terms-of-service/page.tsx` — both are template content (flagged at the top of each file). **Have a qualified legal professional review both pages** and fill in jurisdiction-specific clauses (governing law/venue, GDPR/CCPA/PIPEDA specifics depending on where the business and its customers are located) before launch.
@@ -31,7 +31,6 @@ Set these in Vercel under **Project Settings → Environment Variables** (see RE
 - [ ] `siteConfig.url` in `src/data/site.ts` is the real production domain (`https://www.uptimemarketing.co.uk`, no trailing slash)
 - [ ] `RESEND_API_KEY` — a real Resend API key (the site works without one, but silently skips sending real email)
 - [ ] `CONTACT_EMAIL_TO` — the real inbox that should receive contact-form leads
-- [ ] `NEXT_PUBLIC_WHATSAPP_NUMBER` — the real WhatsApp business number
 - [ ] `NEXT_PUBLIC_GA_ID` — the real GA4 measurement ID (leave unset if you don't want analytics on this deployment)
 
 ## 4. Verify the contact form sends real email

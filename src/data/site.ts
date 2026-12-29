@@ -10,17 +10,18 @@ export const siteConfig: SiteConfig = {
   // URLs, JSON-LD and the sitemap must always point here, whatever
   // environment the site is built in.
   url: "https://www.uptimemarketing.co.uk",
-  // TODO: replace with real inbox
-  email: "hello@uptimemarketing.co.uk",
-  // TODO: replace with real phone number
-  phone: "+15551234567",
-  phoneDisplay: "+1 (555) 123-4567",
-  // TODO: replace with real WhatsApp number (digits only, international format)
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "15551234567",
-  // TODO: replace with real business address
-  address: "123 Market Street, Suite 400, San Francisco, CA 94103",
-  // TODO: replace with real business hours and timezone
-  businessHours: "Monday – Friday, 9:00 AM – 6:00 PM (EST)",
+  // Contact details. Every mailto:, tel: and wa.me link on the site (header,
+  // footer, contact page, floating WhatsApp button, JSON-LD) is built from these.
+  email: "info@uptimemarketing.co.uk",
+  /** E.164 format, used in tel: links and JSON-LD. */
+  phone: "+447511243974",
+  phoneDisplay: "+44 7511 243974",
+  /** Digits only, international format, no "+" (for wa.me links). */
+  whatsappNumber: "447511243974",
+  // Business address: add the real one here when there is one. Until then it
+  // is left out of the legal pages and JSON-LD rather than showing a placeholder.
+  // address: "",
+  businessHours: "Monday to Friday, 9:00 am to 6:00 pm UK time",
   social: [
     // TODO: replace with real social profile URLs
     {

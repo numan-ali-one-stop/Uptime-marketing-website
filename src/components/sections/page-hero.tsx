@@ -31,7 +31,7 @@ type PageHeroProps = {
   eyebrow: string;
   eyebrowIcon?: React.ReactNode;
   title: string;
-  subtitle: string;
+  subtitle: React.ReactNode;
   actions?: React.ReactNode;
   photo?: Photo;
   photoClassName?: string;

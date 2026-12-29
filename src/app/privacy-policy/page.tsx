@@ -249,9 +249,15 @@ export default function PrivacyPolicyPage() {
             request, contact us at:
           </p>
           <ul>
-            <li>Email: {siteConfig.email}</li>
-            <li>Phone: {siteConfig.phoneDisplay}</li>
-            <li>Address: {siteConfig.address}</li>
+            <li>
+              Email:{" "}
+              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            </li>
+            <li>
+              Phone:{" "}
+              <a href={`tel:${siteConfig.phone}`}>{siteConfig.phoneDisplay}</a>
+            </li>
+            {siteConfig.address ? <li>Address: {siteConfig.address}</li> : null}
           </ul>
         </section>
       </div>

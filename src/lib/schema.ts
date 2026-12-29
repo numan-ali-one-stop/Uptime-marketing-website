@@ -37,12 +37,20 @@ export function organizationSchema(): SchemaObject {
         availableLanguage: "English",
       },
     ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address,
-    },
+    ...addressSchema(),
     sameAs: siteConfig.social.map((social) => social.href),
   };
+}
+
+function addressSchema(): SchemaObject {
+  return siteConfig.address
+    ? {
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: siteConfig.address,
+        },
+      }
+    : {};
 }
 
 export function websiteSchema(): SchemaObject {
@@ -163,10 +171,7 @@ export function localBusinessSchema(): SchemaObject {
     description: siteConfig.description,
     telephone: siteConfig.phone,
     email: siteConfig.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address,
-    },
+    ...addressSchema(),
     openingHours: siteConfig.businessHours,
     sameAs: siteConfig.social.map((social) => social.href),
   };

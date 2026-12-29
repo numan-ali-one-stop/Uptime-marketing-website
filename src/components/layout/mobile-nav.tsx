@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { Mail, Menu, Phone } from "lucide-react";
 
 import {
   Accordion,
@@ -127,8 +127,22 @@ function MobileNav() {
           </ul>
         </nav>
 
-        <div className="border-border border-t p-4">
-          <CTAButton asChild variant="primary" className="w-full">
+        <div className="border-border flex flex-col gap-3 border-t p-4">
+          <a
+            href={`tel:${siteConfig.phone}`}
+            className="text-text-primary hover:text-accent flex items-center gap-3 px-2 text-sm font-medium"
+          >
+            <Phone className="text-accent size-4" aria-hidden="true" />
+            {siteConfig.phoneDisplay}
+          </a>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="text-text-primary hover:text-accent flex items-center gap-3 px-2 text-sm font-medium"
+          >
+            <Mail className="text-accent size-4" aria-hidden="true" />
+            {siteConfig.email}
+          </a>
+          <CTAButton asChild variant="primary" className="mt-1 w-full">
             <Link href="/contact" onClick={() => setOpen(false)}>
               Get Started
             </Link>

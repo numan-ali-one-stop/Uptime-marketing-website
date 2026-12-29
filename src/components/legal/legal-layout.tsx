@@ -109,7 +109,8 @@ function LegalLayout({
             "[&_h3]:mt-6 [&_h3]:mb-3",
             "[&_p]:mb-4 [&_p:last-child]:mb-0",
             "[&_ul]:mb-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6",
-            "[&_strong]:text-text-primary [&_strong]:font-semibold"
+            "[&_strong]:text-text-primary [&_strong]:font-semibold",
+            "[&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-accent"
           )}
         >
           {children}

@@ -62,7 +62,8 @@ Copy `.env.example` to `.env.local` for local development. In production (Vercel
 | `NEXT_PUBLIC_GA_ID`            | No        | [Google Analytics](https://analytics.google.com) → Admin → Data Streams → your web stream → Measurement ID (format `G-XXXXXXXXXX`) | Gates the GA4 script in the root layout. Leave unset to ship with GA4 completely inert (no script loaded, no cookies set) — useful for staging/preview deployments. |
 | `RESEND_API_KEY`               | No*       | [resend.com](https://resend.com) → API Keys | Used by `app/api/contact/route.ts` to send contact-form submissions by email. *Required in production* for the contact form to actually deliver mail — without it, submissions are only logged server-side. |
 | `CONTACT_EMAIL_TO`             | Yes (if `RESEND_API_KEY` is set) | Your own inbox | The address that receives contact-form submissions. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER`  | Yes       | Your business WhatsApp number, digits only, international format, no `+` or spaces (e.g. `15551234567`) | Used to build every `wa.me` link on the site (header CTA, footer, contact page, floating WhatsApp button). |
+
+The phone number, email and WhatsApp number are not environment variables: they live in `src/data/site.ts`, and every `tel:`, `mailto:` and `wa.me` link on the site is built from there.
 
 Any variable prefixed `NEXT_PUBLIC_` is bundled into client-side JavaScript and is **not** secret — never put real secrets behind that prefix.
 

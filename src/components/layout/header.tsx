@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Mail, Phone } from "lucide-react";
 
 import { CTAButton } from "@/components/ui/cta-button";
 import { siteConfig } from "@/data/site";
@@ -13,6 +14,9 @@ import { MobileNav } from "./mobile-nav";
 import { ServicesMegaMenu } from "./services-mega-menu";
 
 const SCROLL_THRESHOLD = 20;
+
+const headerIconLink =
+  "text-text-secondary hover:text-text-primary hover:bg-bg-surface focus-visible:outline-accent inline-flex size-10 items-center justify-center rounded-full transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid";
 
 function Header() {
   const [scrolled, setScrolled] = React.useState(false);
@@ -79,7 +83,24 @@ function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <a
+            href={`tel:${siteConfig.phone}`}
+            aria-label={`Call us on ${siteConfig.phoneDisplay}`}
+            className={cn(headerIconLink, "xl:w-auto xl:gap-2 xl:px-3")}
+          >
+            <Phone className="size-4 shrink-0" aria-hidden="true" />
+            <span className="hidden text-sm font-medium xl:inline">
+              {siteConfig.phoneDisplay}
+            </span>
+          </a>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            aria-label={`Email us at ${siteConfig.email}`}
+            className={cn(headerIconLink, "hidden lg:inline-flex")}
+          >
+            <Mail className="size-4" aria-hidden="true" />
+          </a>
           <CTAButton
             asChild
             variant="primary"

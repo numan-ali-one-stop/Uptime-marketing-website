@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 
 import { WhatsappIcon } from "@/components/icons/brand-icons";
 import { Card } from "@/components/ui/card";
@@ -8,32 +8,26 @@ import { getIcon } from "@/lib/icons";
 
 const CONTACT_CARDS = [
   {
-    icon: Mail,
-    label: "Email",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-  },
-  {
     icon: Phone,
     label: "Phone",
     value: siteConfig.phoneDisplay,
     href: `tel:${siteConfig.phone}`,
   },
   {
+    icon: Mail,
+    label: "Email",
+    value: siteConfig.email,
+    href: `mailto:${siteConfig.email}`,
+  },
+  {
     icon: WhatsappIcon,
     label: "WhatsApp",
-    value: "Chat with us",
+    value: "Message us",
     href: `https://wa.me/${siteConfig.whatsappNumber}`,
   },
   {
-    icon: MapPin,
-    label: "Office Address",
-    value: siteConfig.address,
-    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address)}`,
-  },
-  {
     icon: Clock,
-    label: "Business Hours",
+    label: "Hours",
     value: siteConfig.businessHours,
     href: undefined,
   },
