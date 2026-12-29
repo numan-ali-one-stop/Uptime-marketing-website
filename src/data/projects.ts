@@ -71,6 +71,70 @@ export const projects: Project[] = [
     ],
     liveUrl: "https://road-heros-247.vercel.app/",
   },
+  {
+    slug: "maxnet-labs",
+    title: "MaxNet Labs",
+    client: "MaxNet Labs",
+    category: "Web Development",
+    industry: "Web, Ecommerce & AI Agency",
+    thumbnail: "/images/portfolio/maxnet-hero.jpg",
+    heroImage: "/images/portfolio/maxnet-hero.jpg",
+    heroAlt: "MaxNet Labs homepage with the headline One Team For The Website, The Store, The Ads And The AI",
+    excerpt:
+      "An immersive, story-led website for a web, ecommerce and AI agency, with an AI assistant built in that answers visitors' questions.",
+    metaDescription:
+      "See the website Uptime Marketing built for MaxNet Labs: an immersive, story-led agency site with 26 service pages and a built-in AI assistant.",
+    challenge:
+      "MaxNet Labs sells websites, online stores, AI tools and marketing, so its own website has to prove the point. It needed to stand out from template agency sites, explain six service lines without overwhelming visitors, and turn interest into conversations.",
+    solution:
+      "We built a Next.js website that tells the agency's story one scene at a time, with animated particle illustrations for each service, sound, and keyboard or tap controls to move back and forward. Each of the six service lines, from web and app development to ecommerce, AI, SEO, digital marketing and design, leads to its own section, with 26 dedicated service pages behind them. An AI assistant on every page answers questions about services and projects, and visitors can also reach the team on WhatsApp.",
+    results: [
+      { metric: "6", label: "Service Lines" },
+      { metric: "26", label: "Service Pages" },
+      { metric: "24/7", label: "AI Assistant" },
+    ],
+    resultsAreFacts: true,
+    servicesUsed: ["web-app-development", "ui-ux-design", "ai-agents"],
+    techStack: ["Next.js", "React", "Vercel"],
+    gallery: [
+      "/images/portfolio/maxnet-ecommerce.jpg",
+      "/images/portfolio/maxnet-ai.jpg",
+      "/images/portfolio/maxnet-assistant.jpg",
+    ],
+    liveUrl: "https://www.maxnetlabs.io/",
+  },
+  {
+    slug: "mobile-tyre-runner",
+    title: "Mobile Tyre Runner",
+    client: "Mobile Tyre Runner",
+    category: "Web Development",
+    industry: "Automotive & Mobile Tyre Services",
+    thumbnail: "/images/portfolio/mobiletyrerunner-hero.jpg",
+    heroImage: "/images/portfolio/mobiletyrerunner-hero.jpg",
+    heroAlt: "Mobile Tyre Runner homepage showing the 24 hour mobile tyre fitting van",
+    excerpt:
+      "A fast, call-first website for a 24 hour mobile tyre fitter, with WhatsApp quotes and local pages across Nottinghamshire and Lincolnshire.",
+    metaDescription:
+      "See the website Uptime Marketing built for Mobile Tyre Runner, a 24 hour mobile tyre fitter with WhatsApp quotes across Nottinghamshire and Lincolnshire.",
+    challenge:
+      "Mobile Tyre Runner covers two counties, day and night, and most of its customers are stranded drivers searching on a phone. The website had to show straight away that help is close, give a price quickly, and rank for searches in dozens of towns.",
+    solution:
+      "We built a lightweight website that puts the phone number and a WhatsApp button at the top of every page. An instant quote form collects the driver's registration, tyre size and postcode and sends them straight to WhatsApp, so the team can reply with a price. Each of the five services has its own page, and county and town pages cover 31 towns across Nottinghamshire and Lincolnshire. Real Google reviews, photos of recent jobs and a simple three-step process build trust before the call.",
+    results: [
+      { metric: "31", label: "Town Pages" },
+      { metric: "2", label: "Counties Covered" },
+      { metric: "5", label: "Tyre Services" },
+    ],
+    resultsAreFacts: true,
+    servicesUsed: ["web-app-development", "seo", "ui-ux-design"],
+    techStack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    gallery: [
+      "/images/portfolio/mobiletyrerunner-services.jpg",
+      "/images/portfolio/mobiletyrerunner-steps.jpg",
+      "/images/portfolio/mobiletyrerunner-jobs.jpg",
+    ],
+    liveUrl: "https://mobiletyrerunner.com/",
+  },
 ];
 
 export function getProject(slug: string) {
