@@ -2,11 +2,18 @@ import type { BlogBlock, BlogPost } from "@/types/blog";
 
 import { whatAreAiAgents } from "./what-are-ai-agents-for-business";
 import { whatIsAeo } from "./what-is-aeo-answer-engine-optimization";
+import { aiSolutionsForSmallBusinesses } from "./ai-solutions-for-small-businesses";
 import { emailMarketingStrategies } from "./email-marketing-strategies-that-increase-conversions";
 import { websiteNotIndexed } from "./website-not-indexed-by-google";
 
 /** All published posts, newest first. Add new posts to this list. */
-export const blogPosts: BlogPost[] = [whatAreAiAgents, whatIsAeo, websiteNotIndexed, emailMarketingStrategies].sort((a, b) =>
+export const blogPosts: BlogPost[] = [
+  whatAreAiAgents,
+  whatIsAeo,
+  websiteNotIndexed,
+  emailMarketingStrategies,
+  aiSolutionsForSmallBusinesses,
+].sort((a, b) =>
   b.publishedAt.localeCompare(a.publishedAt)
 );
 

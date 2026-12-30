@@ -30,6 +30,12 @@ function RichText({ text }: { text: RichTextValue }) {
 
     if (bold !== undefined) {
       nodes.push(<strong key={key}>{bold}</strong>);
+    } else if (/^(tel|mailto):/.test(href)) {
+      nodes.push(
+        <a key={key} href={href} className={linkClassName}>
+          {renderBold(label, key)}
+        </a>
+      );
     } else if (href.startsWith("/")) {
       nodes.push(
         <Link key={key} href={href} className={linkClassName}>
