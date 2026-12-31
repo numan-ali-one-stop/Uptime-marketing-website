@@ -24,8 +24,8 @@ export const socialMediaStrategies: BlogPost = {
     "micro-influencers",
     "user-generated content"
   ],
-  publishedAt: "2026-12-31",
-  updatedAt: "2026-12-31",
+  publishedAt: "2026-12-29",
+  updatedAt: "2026-12-29",
   title: "Best Social Media Marketing Strategies for Small Businesses in 2027",
   cover: servicePhotos["social-media-marketing"],
   intro: [

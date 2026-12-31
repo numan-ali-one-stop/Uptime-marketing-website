@@ -26,8 +26,8 @@ export const mobileAppDevelopmentCost: BlogPost = {
     "app maintenance cost",
     "MVP app cost"
   ],
-  publishedAt: "2026-12-31",
-  updatedAt: "2026-12-31",
+  publishedAt: "2026-12-27",
+  updatedAt: "2026-12-27",
   title: "How Much Does Mobile App Development Cost in 2027? A Complete Pricing Guide",
   cover: servicePhotos["mobile-app-development"],
   intro: [

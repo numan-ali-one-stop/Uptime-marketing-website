@@ -26,8 +26,8 @@ export const geoVsSeo: BlogPost = {
     "LLM SEO",
     "GEO strategy"
   ],
-  publishedAt: "2026-12-31",
-  updatedAt: "2026-12-31",
+  publishedAt: "2026-12-26",
+  updatedAt: "2026-12-26",
   title: "GEO vs SEO: How to Get Your Business Cited in AI Answers",
   cover: servicePhotos["geo"],
   intro: [
