@@ -4,7 +4,10 @@ import { whatAreAiAgents } from "./what-are-ai-agents-for-business";
 import { whatIsAeo } from "./what-is-aeo-answer-engine-optimization";
 import { aiSolutionsForSmallBusinesses } from "./ai-solutions-for-small-businesses";
 import { emailMarketingStrategies } from "./email-marketing-strategies-that-increase-conversions";
+import { aiTransformingDigitalMarketing } from "./how-ai-is-transforming-digital-marketing";
+import { socialMediaStrategies } from "./social-media-marketing-strategies-for-small-businesses";
 import { websiteNotIndexed } from "./website-not-indexed-by-google";
+import { websiteRedesignSeoChecklist } from "./website-redesign-seo-checklist";
 
 /** All published posts, newest first. Add new posts to this list. */
 export const blogPosts: BlogPost[] = [
@@ -13,6 +16,9 @@ export const blogPosts: BlogPost[] = [
   websiteNotIndexed,
   emailMarketingStrategies,
   aiSolutionsForSmallBusinesses,
+  socialMediaStrategies,
+  aiTransformingDigitalMarketing,
+  websiteRedesignSeoChecklist,
 ].sort((a, b) =>
   b.publishedAt.localeCompare(a.publishedAt)
 );

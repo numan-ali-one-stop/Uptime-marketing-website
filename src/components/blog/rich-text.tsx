@@ -29,7 +29,12 @@ function RichText({ text }: { text: RichTextValue }) {
     const key = `t-${index}`;
 
     if (bold !== undefined) {
-      nodes.push(<strong key={key}>{bold}</strong>);
+      // Bold text may itself contain links, e.g. **[label](/href)**.
+      nodes.push(
+        <strong key={key}>
+          <RichText text={bold} />
+        </strong>
+      );
     } else if (/^(tel|mailto):/.test(href)) {
       nodes.push(
         <a key={key} href={href} className={linkClassName}>
