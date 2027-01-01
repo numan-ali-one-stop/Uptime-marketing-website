@@ -16,7 +16,12 @@ import { ServicesOverview } from "@/components/sections/services-overview";
 import { WhyUptime } from "@/components/sections/why-uptime";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqs } from "@/data/faqs";
-import { homeFaqTitle, homeHeroImage, homeProcess } from "@/data/home";
+import {
+  homeFaqTitle,
+  homeHero,
+  homeHeroImage,
+  homeProcess,
+} from "@/data/home";
 import { pagePhotos } from "@/data/photos";
 import { siteConfig } from "@/data/site";
 import {
@@ -27,14 +32,15 @@ import {
 } from "@/lib/schema";
 
 const description =
-  "Uptime Marketing builds web and mobile products, AI solutions, and full-funnel digital marketing that help ambitious businesses compete and grow online.";
+  "Uptime Marketing is a web development, SEO and digital marketing agency. Our developers, designers and SEO specialists work as one team to bring you more leads.";
+const title = `${homeHero.titleLead} ${homeHero.titleHighlight}`;
 
 export const metadata: Metadata = {
-  title: "Technology & Digital Growth Agency",
+  title: { absolute: `${title} | ${siteConfig.name}` },
   description,
   alternates: { canonical: siteConfig.url },
   openGraph: {
-    title: `${siteConfig.name} | Technology & Digital Growth Agency`,
+    title: `${title} | ${siteConfig.name}`,
     description,
     url: siteConfig.url,
   },

@@ -23,7 +23,8 @@ function Hero() {
             {homeHero.eyebrow}
           </GradientText>
           <h1>
-            {homeHero.titleLead} <GradientText>{homeHero.titleHighlight}</GradientText>
+            {homeHero.titleLead}{" "}
+            <GradientText>{homeHero.titleHighlight}</GradientText>
           </h1>
           {homeHero.paragraphs.map((text) => (
             <p key={text} className="max-w-xl text-base md:text-lg">
@@ -32,7 +33,9 @@ function Hero() {
           ))}
           <div className="flex flex-wrap items-center gap-3 pt-2 sm:gap-4">
             <CTAButton asChild variant="primary">
-              <Link href={homeHero.primaryCta.href}>{homeHero.primaryCta.label}</Link>
+              <Link href={homeHero.primaryCta.href}>
+                {homeHero.primaryCta.label}
+              </Link>
             </CTAButton>
             <CTAButton asChild variant="secondary">
               <Link href={homeHero.secondaryCta.href}>
@@ -54,23 +57,28 @@ function Hero() {
           </ul>
         </div>
 
-        <div className="relative sm:mb-6 sm:ml-6 lg:mb-8 lg:ml-8">
-          <SectionImage
-            photo={{ src: pagePhotos.homeHero.src, alt: homeHeroImage.alt }}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="aspect-[16/10] lg:aspect-[4/3]"
-            preload
-          />
-          <div className="border-bg-base absolute -bottom-6 -left-6 hidden aspect-[4/3] w-[38%] overflow-hidden rounded-xl border-4 shadow-2xl sm:block lg:-bottom-8 lg:-left-8">
-            <Image
-              src={pagePhotos.homeHeroInset.src}
-              alt={pagePhotos.homeHeroInset.alt}
-              fill
-              sizes="(min-width: 1024px) 20vw, 38vw"
-              className="object-cover"
+        <figure className="sm:mb-6 sm:ml-6 lg:mb-8 lg:ml-8">
+          <div className="relative">
+            <SectionImage
+              photo={{ src: pagePhotos.homeHero.src, alt: homeHeroImage.alt }}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="aspect-[16/10] lg:aspect-[4/3]"
+              preload
             />
+            <div className="border-bg-base absolute -bottom-6 -left-6 hidden aspect-[4/3] w-[38%] overflow-hidden rounded-xl border-4 shadow-2xl sm:block lg:-bottom-8 lg:-left-8">
+              <Image
+                src={pagePhotos.homeHeroInset.src}
+                alt={pagePhotos.homeHeroInset.alt}
+                fill
+                sizes="(min-width: 1024px) 20vw, 38vw"
+                className="object-cover"
+              />
+            </div>
           </div>
-        </div>
+          <figcaption className="text-text-secondary mt-3 text-xs sm:ml-[40%] sm:text-right lg:ml-[36%]">
+            {homeHeroImage.description}
+          </figcaption>
+        </figure>
       </AnimatedGroup>
     </section>
   );

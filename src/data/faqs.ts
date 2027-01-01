@@ -1,5 +1,8 @@
 import type { Faq } from "@/types/faqs";
 
+// Where the SEO team's Homepage document rewrote an answer, the original
+// answer is kept and the document's answer follows it.
+
 export const faqs: Faq[] = [
   {
     question: "What services does Uptime Marketing provide?",
@@ -19,21 +22,21 @@ export const faqs: Faq[] = [
   {
     question: "Do you provide ongoing SEO and digital marketing?",
     answer:
-      "Yes. We can provide ongoing SEO, content optimisation and digital marketing support after your website or campaign launches. The work is planned around your business objectives and performance.",
+      "Yes, most of our SEO and digital marketing work is ongoing rather than one-off. Search and growth compound over time, so we structure engagements as continuous optimization with regular reporting, not a single project that ends after launch. Yes. We can provide ongoing SEO, content optimisation and digital marketing support after your website or campaign launches. The work is planned around your business objectives and performance.",
   },
   {
     question: "Can you build custom software for my business?",
     answer:
-      "Yes. We develop custom web applications, mobile apps and internal business tools based on your operational requirements. We first understand your processes and then plan a solution that fits your needs.",
+      "Absolutely — custom software is a core part of what we do, from internal tools to full platforms. We start by mapping your actual workflow, then design and build software that fits how your team already works instead of forcing a generic tool onto your process. Yes. We develop custom web applications, mobile apps and internal business tools based on your operational requirements. We first understand your processes and then plan a solution that fits your needs.",
   },
   {
     question: "Do you develop AI agents?",
     answer:
-      "Yes. We develop [AI agents](/services/ai-solutions/ai-agents) and business automation solutions for tasks such as customer enquiry handling, reporting and internal workflows. Each solution is planned around the specific task and requirements.",
+      "We do — from support agents that resolve tickets autonomously to internal agents that automate multi-step business processes. We design these around your existing data and tools, so they plug into how your business actually runs. Yes. We develop [AI agents](/services/ai-solutions/ai-agents) and business automation solutions for tasks such as customer enquiry handling, reporting and internal workflows. Each solution is planned around the specific task and requirements.",
   },
   {
     question: "How do I start a project with Uptime Marketing?",
     answer:
-      "You can start by booking a [free consultation](/contact) or submitting the contact form. Tell us about your business and what you want to build or improve. We usually reply within one business day and discuss a suitable approach for your project.",
+      "Reach out through our contact page with a short description of what you're trying to build or improve. We'll schedule a free consultation, understand your goals and constraints, and come back with a clear scope and timeline before any commitment is made. You can start by booking a [free consultation](/contact) or submitting the contact form. Tell us about your business and what you want to build or improve. We usually reply within one business day and discuss a suitable approach for your project.",
   },
 ];

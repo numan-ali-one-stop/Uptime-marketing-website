@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnimatedGroup } from "@/components/ui/animated-group";
 import { CTAButton } from "@/components/ui/cta-button";
 import { Section } from "@/components/ui/section";
+import { homeHeroImage } from "@/data/home";
 import { pagePhotos } from "@/data/photos";
 import { cn } from "@/lib/utils";
 
@@ -32,7 +33,7 @@ function FinalCtaSection({
         <div className="bg-bg-elevated relative overflow-hidden rounded-[calc(1.5rem-1px)]">
           <Image
             src={pagePhotos.ctaBackground.src}
-            alt=""
+            alt={homeHeroImage.alt}
             fill
             sizes="(min-width: 1280px) 1216px, 100vw"
             className="object-cover opacity-15"
