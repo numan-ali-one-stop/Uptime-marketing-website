@@ -6,6 +6,7 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { FinalCtaSection } from "@/components/sections/final-cta-section";
 import { ProcessTimeline } from "@/components/sections/process-timeline";
 import { CategoryTools } from "@/components/sections/category-tools";
+import { ServiceDetailGuide } from "@/components/sections/service-detail-guide";
 import { ServiceDetailDeliverables } from "@/components/sections/service-detail-deliverables";
 import { ServiceDetailIdealFor } from "@/components/sections/service-detail-ideal-for";
 import { ServiceDetailIncluded } from "@/components/sections/service-detail-included";
@@ -19,12 +20,14 @@ import { servicePhotos } from "@/data/photos";
 import { JsonLd } from "@/components/seo/json-ld";
 import { CTAButton } from "@/components/ui/cta-button";
 import { getServiceDetail } from "@/data/service-details";
+import { getServiceGuide } from "@/data/service-guides";
 import {
   getServiceCategory,
   getSubService,
   serviceCategories,
 } from "@/data/services";
 import { siteConfig } from "@/data/site";
+import { cn } from "@/lib/utils";
 import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 
 type ServiceDetailPageProps = {
@@ -56,14 +59,18 @@ export async function generateMetadata({
   }
 
   const url = `${siteConfig.url}/services/${categorySlug}/${serviceSlug}`;
+  // A long-form guide on the page brings its own SEO title and description.
+  const guide = getServiceGuide(serviceSlug);
+  const metaTitle = guide?.metaTitle ?? detail.metaTitle;
+  const metaDescription = guide?.metaDescription ?? detail.metaDescription;
 
   return {
-    title: { absolute: detail.metaTitle },
-    description: detail.metaDescription,
+    title: { absolute: metaTitle },
+    description: metaDescription,
     alternates: { canonical: url },
     openGraph: {
-      title: detail.metaTitle,
-      description: detail.metaDescription,
+      title: metaTitle,
+      description: metaDescription,
       url,
     },
   };
@@ -82,6 +89,20 @@ export default async function ServiceDetailPage({
   }
 
   const serviceUrl = `${siteConfig.url}/services/${category.slug}/${detail.slug}`;
+  const guide = getServiceGuide(detail.slug);
+  // The guide's FAQs join the service's own; a repeated question is merged.
+  const faqs = guide
+    ? [
+        // Same question in both: keep the existing answer and add the guide's.
+        ...detail.faqs.map((f) => {
+          const g = guide.faqs.find((x) => x.question === f.question);
+          return g ? { ...f, answer: `${f.answer} ${g.answer}` } : f;
+        }),
+        ...guide.faqs.filter(
+          (g) => !detail.faqs.some((f) => f.question === g.question)
+        ),
+      ]
+    : detail.faqs;
 
   return (
     <>
@@ -105,7 +126,7 @@ export default async function ServiceDetailPage({
             description: detail.metaDescription,
             url: serviceUrl,
           }),
-          faqSchema(detail.faqs),
+          faqSchema(faqs),
         ]}
       />
 
@@ -164,18 +185,25 @@ export default async function ServiceDetailPage({
 
       <CategoryTools title={detail.title} tools={detail.tools} />
 
+      {guide ? <ServiceDetailGuide guide={guide} /> : null}
+
+      {/* With a guide (bg-base) above, flip the backgrounds below so they still alternate. */}
       <FaqSection
-        faqs={detail.faqs}
+        faqs={faqs}
         eyebrow="FAQs"
         title={`${detail.title} FAQs`}
+        className={guide ? "bg-bg-surface" : undefined}
       />
 
-      <ServiceDetailRelated relatedSlugs={detail.relatedServices} />
+      <ServiceDetailRelated
+        relatedSlugs={detail.relatedServices}
+        className={guide ? "bg-bg-base" : undefined}
+      />
 
       <ServiceDetailArticles
         serviceSlug={detail.slug}
         serviceTitle={detail.title}
-        className="pt-0 md:pt-0 lg:pt-0"
+        className={cn("pt-0 md:pt-0 lg:pt-0", guide && "bg-bg-base")}
       />
 
       <FinalCtaSection
@@ -185,6 +213,7 @@ export default async function ServiceDetailPage({
         primaryHref="/contact"
         secondaryLabel="View Our Work"
         secondaryHref="/portfolio"
+        className={guide ? "bg-bg-surface" : undefined}
       />
     </>
   );

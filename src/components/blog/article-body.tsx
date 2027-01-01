@@ -1,7 +1,14 @@
 import { RichText } from "@/components/blog/rich-text";
 import type { BlogBlock, BlogPost, BlogSection } from "@/types/blog";
 
-function Block({ block }: { block: BlogBlock }) {
+function Block({
+  block,
+  headingAs: Heading = "h3",
+}: {
+  block: BlogBlock;
+  /** Level for in-section sub-headings; h4 when the section itself is an h3. */
+  headingAs?: "h3" | "h4";
+}) {
   switch (block.type) {
     case "paragraph":
       return (
@@ -10,7 +17,7 @@ function Block({ block }: { block: BlogBlock }) {
         </p>
       );
     case "heading":
-      return <h3>{block.text}</h3>;
+      return <Heading>{block.text}</Heading>;
     case "list": {
       const List = block.ordered ? "ol" : "ul";
       return (
@@ -139,4 +146,4 @@ function ArticleBody({ post }: { post: BlogPost }) {
   );
 }
 
-export { ArticleBody };
+export { ArticleBody, Block };
