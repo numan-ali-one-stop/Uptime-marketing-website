@@ -127,6 +127,14 @@ function ArticleBody({ post }: { post: BlogPost }) {
       {post.closingSections.map((section) => (
         <ArticleSection key={section.id} section={section} />
       ))}
+
+      {post.cta ? (
+        <aside className="border-accent/40 bg-bg-surface rounded-2xl border p-6 shadow-[0_0_32px_-8px_var(--accent-glow)] md:p-8">
+          <p className="text-text-primary !mb-0 text-lg">
+            <RichText text={post.cta} />
+          </p>
+        </aside>
+      ) : null}
     </div>
   );
 }

@@ -48,4 +48,6 @@ export type BlogPost = {
   faqs: Faq[];
   /** Sections rendered after the FAQs (e.g. "Final thoughts"). */
   closingSections: BlogSection[];
+  /** Optional closing call to action, shown in a highlighted box at the end. */
+  cta?: RichText;
 };
